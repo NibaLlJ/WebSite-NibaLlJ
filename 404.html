@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-page="404">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>404 — страницы нет</title>
+    <meta name="description" content="Такой страницы не существует: возможно, её ещё создают, возможно, её не было никогда. Рядом стоит пульсар — на него можно посмотреть.">
+    <meta name="robots" content="noindex,follow">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23BFE9FF'/%3E%3Cpath d='M12 12 4 3M12 12l8 9' stroke='%234DA3FF' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link id="nb-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="/tool/pages/404.css?v=1">
+    <script src="/cfg.js"></script>
+    <script src="/tool/boot.js"></script>
+</head>
+<body data-totop id="top">
+    <script src="/tool/header.js"></script>
+
+    <canvas class="psr-sky" id="psrSky" aria-hidden="true"></canvas>
+    <div class="psr-veil" aria-hidden="true"></div>
+    <div class="mk-progress" data-mk-progress><i></i></div>
+
+    <main id="main">
+
+        <section class="psr-hero" data-hue="212">
+            <div class="psr-wrap wide">
+                <div class="psr-split">
+
+                    <div class="psr-copy reveal">
+                        <p class="psr-eyebrow"><i class="psr-dot"></i>сигнал 404 · маяк вне карты</p>
+                        <div class="psr-code" aria-hidden="true">404</div>
+                        <h1>Такой страницы нет.<br><em>Маяк — есть.</em></h1>
+                        <p class="psr-lede">Возможно, её ещё создают, и она вспыхнет позже. Возможно, её не было никогда, и адрес просто промахнулся мимо реальности. Пока искать нечего — рядом стоит пульсар, и он продолжает крутиться.</p>
+                        <div class="psr-chips">
+                            <span class="psr-chip"><span>запрос</span><b id="psrPath" title="">/</b></span>
+                            <span class="psr-chip"><span>статус</span><b>404 · не найдено</b></span>
+                            <span class="psr-chip"><span>период</span><b id="psrChipP">1.20 с</b></span>
+                            <span class="psr-chip"><span>наклон оси</span><b id="psrChipA">34°</b></span>
+                        </div>
+                        <div class="psr-cta">
+                            <a class="psr-btn" id="psrHome" href="/index.html">Вернуться на главную</a>
+                            <button class="psr-btn ghost" type="button" id="psrCinema" aria-pressed="false">Смотреть на пульсар</button>
+                            <a class="psr-btn quiet" id="psrReport" href="https://discord.gg/BM7mShK5Cp" target="_blank" rel="noopener noreferrer">Сообщить о ссылке</a>
+                        </div>
+                        <p class="psr-note">Луч pulsar'а проходит мимо наблюдателя почти всегда. Мы видим вспышку только в тот короткий миг, когда он смотрит прямо на нас — примерно так же и с этой страницей.</p>
+                    </div>
+
+                    <div class="psr-instr reveal" style="--d:120ms">
+                        <div class="psr-stage" id="psrStage" role="img" aria-label="Пульсар: нейтронная звезда с наклонённой магнитной осью и двумя вращающимися лучами">
+                            <span class="psr-tick tl"></span><span class="psr-tick tr"></span><span class="psr-tick bl"></span><span class="psr-tick br"></span>
+                            <div class="psr-stage-top">
+                                <span>наблюдение · маяк</span>
+                                <button class="psr-sound" type="button" id="psrSound" aria-pressed="true" title="Звук импульсов (M)">
+                                    <svg class="on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
+                                    <svg class="off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="m17 9 5 6M22 9l-5 6" /></svg>
+                                    <span id="psrSoundLabel">звук вкл</span>
+                                </button>
+                            </div>
+                            <div class="psr-hud">
+                                <div class="psr-align">
+                                    <span>луч на тебя</span>
+                                    <i><b id="psrAlignBar"></b></i>
+                                    <em id="psrAlignTxt">0%</em>
+                                </div>
+                                <div class="psr-hud-row"><span>импульсов</span><b id="psrCount">0</b></div>
+                                <div class="psr-hud-row"><span>рендер</span><b id="psrMode">webgl</b></div>
+                            </div>
+                            <div class="psr-stage-cap">потяни — обзор · колесо — приближение</div>
+                        </div>
+
+                        <div class="psr-rail" id="psrRail">
+                            <div class="psr-acts">
+                                <button class="psr-btn sm" type="button" id="psrPause" aria-pressed="false">Пауза</button>
+                                <button class="psr-btn ghost sm" type="button" id="psrRandom">Случайный</button>
+                                <button class="psr-btn quiet sm" type="button" id="psrReset">Сброс</button>
+                                <button class="psr-btn quiet sm" type="button" id="psrShot">Снимок</button>
+                            </div>
+                            <div class="psr-ctl"><label for="psrP">Период вращения <b id="psrPv">1.20 с</b></label><input class="psr-range" type="range" id="psrP" min="0.05" max="3" step="0.01" value="1.2"></div>
+                            <div class="psr-ctl"><label for="psrA">Наклон магнитной оси <b id="psrAv">34°</b></label><input class="psr-range" type="range" id="psrA" min="0" max="90" step="1" value="34"></div>
+                            <div class="psr-ctl"><label for="psrB">Раскрытие луча <b id="psrBv">9°</b></label><input class="psr-range" type="range" id="psrB" min="2" max="30" step="1" value="9"></div>
+                            <div class="psr-ctl"><label for="psrL">Длина луча <b id="psrLv">1.6×</b></label><input class="psr-range" type="range" id="psrL" min="0.6" max="2.4" step="0.05" value="1.6"></div>
+                            <div class="psr-ctl"><label for="psrG">Засветка <b id="psrGv">90%</b></label><input class="psr-range" type="range" id="psrG" min="0" max="160" step="5" value="90"></div>
+                            <div class="psr-ctl"><label for="psrE">Экспозиция <b id="psrEv">1.05</b></label><input class="psr-range" type="range" id="psrE" min="0.4" max="2" step="0.05" value="1.05"></div>
+                            <div class="psr-ctl"><label for="psrW">Ветер плазмы <b id="psrWv">55%</b></label><input class="psr-range" type="range" id="psrW" min="0" max="100" step="5" value="55"></div>
+                            <div class="psr-ctl"><label for="psrY">Оборот камеры <b id="psrYv">0°</b></label><input class="psr-range" type="range" id="psrY" min="-180" max="180" step="1" value="0"></div>
+                            <div class="psr-ctl"><label for="psrQ">Качество</label><select id="psrQ"><option value="auto" selected>Авто</option><option value="high">Высокое</option><option value="mid">Среднее</option><option value="low">Низкое</option></select></div>
+                            <div class="psr-ctl"><label for="psrH">Спектр</label><select id="psrH"><option value="ice" selected>Ледяной</option><option value="cyan">Бирюзовый</option><option value="violet">Фиолетовый</option><option value="ember">Тёплый</option></select></div>
+                            <div class="psr-ctl"><span class="lb">Направляющие</span><label class="psr-switch"><input type="checkbox" id="psrGuides"><i></i><span>оси и световой цилиндр</span></label></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="psr-section" data-hue="268" style="--acc:var(--mag)">
+            <div class="psr-wrap">
+                <div class="psr-head reveal">
+                    <span class="psr-idx">01 / почему тут пусто</span>
+                    <h2>Четыре причины, и все спокойные</h2>
+                    <p class="psr-sub">Ни одна из них не означает, что что-то сломалось. Просто адреса иногда опережают страницы.</p>
+                </div>
+                <ol class="psr-reasons">
+                    <li class="reveal"><span class="n">01</span><span><b>Адрес набран с опечаткой.</b> Одна лишняя буква — и луч уходит в сторону от того, что ты искал.</span></li>
+                    <li class="reveal" style="--d:60ms"><span class="n">02</span><span><b>Страницу ещё создают.</b> Она появится, когда дойдёт до готовности, а не раньше.</span></li>
+                    <li class="reveal" style="--d:120ms"><span class="n">03</span><span><b>Раздел переименован.</b> Старый адрес остался пустым местом на карте.</span></li>
+                    <li class="reveal" style="--d:180ms"><span class="n">04</span><span><b>Её никогда не существовало.</b> Так тоже бывает: не всё, что можно вообразить, уже построено.</span></li>
+                </ol>
+                <p class="psr-note reveal">Перебирать адреса бессмысленно: сайт небольшой, и всё живое видно из навигации ниже.</p>
+            </div>
+        </section>
+
+        <section class="psr-section" data-hue="192" style="--acc:var(--beam)">
+            <div class="psr-wrap">
+                <div class="psr-head reveal">
+                    <span class="psr-idx">02 / что это за маяк</span>
+                    <h2>Пульсар, коротко и по-настоящему</h2>
+                    <p class="psr-sub">Нейтронная звезда: остаток массивного светила, сжатый до размера города и раскрученный до оборотов в секунду.</p>
+                </div>
+                <div class="psr-facts">
+                    <article class="psr-fact reveal"><b>10–12 км</b><span>радиус</span><p>Город поперёк — и масса больше солнечной.</p></article>
+                    <article class="psr-fact reveal" style="--d:60ms"><b>≈ 1.4 M☉</b><span>масса</span><p>Полторы массы Солнца в шарике шириной с район.</p></article>
+                    <article class="psr-fact reveal" style="--d:120ms"><b>10¹⁷ кг/м³</b><span>плотность</span><p>Чайная ложка такого вещества весит как гора.</p></article>
+                    <article class="psr-fact reveal" style="--d:0ms"><b>10⁸–10¹² Тл</b><span>магнитное поле</span><p>Ось поля не совпадает с осью вращения — отсюда маяк.</p></article>
+                    <article class="psr-fact reveal" style="--d:60ms"><b>0.001–10 с</b><span>период</span><p>От миллисекундных пульсаров до медленных, размеренных.</p></article>
+                    <article class="psr-fact reveal" style="--d:120ms"><b>spin-down</b><span>замедление</span><p>Излучение забирает энергию вращения: период медленно растёт.</p></article>
+                </div>
+                <div class="psr-cols">
+                    <div class="psr-panel reveal">
+                        <span class="psr-kicker">почему он мигает</span>
+                        <h3>Луч ходит по небу</h3>
+                        <p>Излучение уходит узкими конусами вдоль магнитной оси. Ось наклонена к оси вращения, поэтому конусы обходят небо, как свет маяка. Мы регистрируем импульс только тогда, когда один из них проходит через наблюдателя. между импульсами звезда никуда не девается — просто светит мимо.</p>
+                    </div>
+                    <div class="psr-panel reveal" style="--d:80ms">
+                        <span class="psr-kicker">почему полоса такая быстрая</span>
+                        <h3>Узор быстрее вещества</h3>
+                        <p>Далеко от звезды пятно луча заметается по пространству чудовищно быстро — на большом радиусе оно может «бежать» быстрее света. Это не нарушение: движется узор, а не вещество и не сигнал. Само вещество течёт вдоль луча медленнее c, и его доплеровское усиление делает луч ярче в тот миг, когда он направлен к нам.</p>
+                    </div>
+                </div>
+                <p class="psr-note reveal" style="--acc:var(--acid)">Включи «Направляющие» в пульте — увидишь ось вращения, магнитную ось и световой цилиндр: радиус, за которым поле уже не успевает вращаться вместе со звездой.</p>
+            </div>
+        </section>
+
+        <section class="psr-section tight" data-hue="150" style="--acc:var(--acid)">
+            <div class="psr-wrap">
+                <div class="psr-head reveal">
+                    <span class="psr-idx">03 / куда идти дальше</span>
+                    <h2>Живые страницы</h2>
+                    <p class="psr-sub">Всё, что действительно существует, — здесь. Остальное пока держится в темноте.</p>
+                </div>
+                <div class="psr-nav" id="psrNav"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <button class="psr-exit" type="button" id="psrExit">Выйти из наблюдения</button>
+    <div id="nb-footer"></div>
+    <script src="/tool/pages/404.js?v=1" defer></script>
+    <script src="/tool/footer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+/* tool/pages/home.css — уникальный слой главной. «Млечное Прошлое • Потерянное Будущее».
+Оформление собрано на дешёвых слоях: запечённые градиенты вместо blur, без blend-режимов,
+анимации только там, где они читаются. Три ступени нагрузки: data-perf="high|mid|low". */
+html[data-page="home"] {
+    --bg: #04060F;
+    --bg2: #070C1B;
+    --surface: #0C1428;
+    --overlay: #101A33;
+    --scrim: rgba(2,4,10,.78);
+    --violet: #8F7BD8;
+    --uv: #D88FA6;
+    --spirit: #7FB4E8;
+    --emf: #5AD8C0;
+    --amber: #E8B45A;
+    --danger: #D88FA6;
+    --text: #E9EEFB;
+    --soft: #AEBBD8;
+    --muted: #6E7C9C;
+    --line: rgba(150,180,235,.14);
+    --line2: rgba(150,180,235,.3);
+    --glass: rgba(160,190,255,.05);
+    --glass2: rgba(160,190,255,.09);
+    --pill: linear-gradient(120deg,#3E6FB8,#8F7BD8);
+    --hue: 222;
+    --grain: .03;
+    --aurora: .26;
+    --sb-track: color-mix(in srgb,var(--bg2) 70%,transparent);
+    --sb-thumb: linear-gradient(180deg,var(--spirit),var(--violet));
+    --sb-thumb-h: linear-gradient(180deg,var(--amber),var(--spirit));
+    --display: "Unbounded","Manrope",system-ui,sans-serif;
+    --mono: "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+    --body: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+    html[data-page="home"][data-theme="light"] {
+        --bg: #F1F4FB;
+        --bg2: #FFFFFF;
+        --surface: #FFFFFF;
+        --overlay: #FFFFFF;
+        --scrim: rgba(20,27,48,.42);
+        --violet: #6A55B8;
+        --uv: #B85C7A;
+        --spirit: #2F6BA8;
+        --emf: #1F8A78;
+        --amber: #A8742A;
+        --danger: #B85C7A;
+        --text: #141B30;
+        --soft: #3D4A68;
+        --muted: #5D6B8C;
+        --line: rgba(40,60,110,.16);
+        --line2: rgba(40,60,110,.3);
+        --glass: rgba(40,60,110,.05);
+        --glass2: rgba(40,60,110,.09);
+        --pill: linear-gradient(120deg,#2F6BA8,#6A55B8);
+        --sb-track: rgba(40,60,110,.08);
+        --grain: .02;
+        --aurora: .18;
+    }
+    /* фоновые слои: дешёвая версия базовых */
+    html[data-page="home"] .mk-aurora {
+        filter: none;
+        opacity: var(--aurora)
+    }
+
+        html[data-page="home"] .mk-aurora.a1 {
+            background: radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--violet) 62%,transparent),transparent 66%)
+        }
+
+        html[data-page="home"] .mk-aurora.a2 {
+            background: radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--spirit) 55%,transparent),transparent 66%)
+        }
+
+        html[data-page="home"] .mk-aurora.a3 {
+            background: radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--uv) 42%,transparent),transparent 68%)
+        }
+
+    html[data-page="home"] .mk-grain {
+        mix-blend-mode: normal;
+        animation: none;
+        opacity: var(--grain);
+        inset: 0
+    }
+/* слои космоса */
+.hm-space {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    transition: opacity .5s ease
+}
+
+.hm-bh {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s ease
+}
+
+.hm-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 120% 92% at 50% 42%,transparent 52%,color-mix(in srgb,var(--bg) 86%,transparent) 100%)
+}
+
+main {
+    position: relative;
+    z-index: 1
+}
+/* герой */
+.hm-hero {
+    position: relative;
+    overflow: hidden
+}
+
+.hm-hero-split {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: var(--sp6);
+    align-items: stretch
+}
+
+.hm-hero-mark {
+    position: absolute;
+    right: -70px;
+    top: -50px;
+    width: 360px;
+    height: 360px;
+    opacity: .07;
+    color: var(--spirit);
+    pointer-events: none;
+    will-change: transform
+}
+
+    .hm-hero-mark svg {
+        width: 100%;
+        height: 100%
+    }
+
+.hm-sub {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--spirit);
+    line-height: 1.7
+}
+
+.hm-ledequote {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--muted);
+    border-left: 2px solid color-mix(in srgb,var(--violet) 55%,transparent);
+    padding-left: 14px;
+    max-width: 56ch
+}
+/* окно в небо */
+.hm-win {
+    position: relative;
+    min-height: 380px;
+    border: 1px solid var(--line2);
+    border-radius: 16px;
+    background: radial-gradient(ellipse 90% 70% at 50% 45%,color-mix(in srgb,var(--spirit) 5%,transparent),transparent 70%);
+    overflow: hidden
+}
+
+.hm-win-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.hm-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--emf)
+}
+
+    .hm-live i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--emf);
+        box-shadow: 0 0 9px var(--emf);
+        animation: hm-pulse 2.4s ease-in-out infinite
+    }
+
+@keyframes hm-pulse {
+    0%,100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .35
+    }
+}
+
+.hm-cross {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: color-mix(in srgb,var(--spirit) 34%,transparent);
+    pointer-events: none
+}
+
+    .hm-cross.h {
+        width: 26px;
+        height: 1px;
+        transform: translate(-50%,-50%)
+    }
+
+    .hm-cross.v {
+        width: 1px;
+        height: 26px;
+        transform: translate(-50%,-50%)
+    }
+
+.hm-tick {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--line2);
+    border-style: solid;
+    border-width: 0;
+    opacity: .9
+}
+
+    .hm-tick.tl {
+        left: 10px;
+        top: 38px;
+        border-left-width: 1px;
+        border-top-width: 1px
+    }
+
+    .hm-tick.tr {
+        right: 10px;
+        top: 38px;
+        border-right-width: 1px;
+        border-top-width: 1px
+    }
+
+    .hm-tick.bl {
+        left: 10px;
+        bottom: 64px;
+        border-left-width: 1px;
+        border-bottom-width: 1px
+    }
+
+    .hm-tick.br {
+        right: 10px;
+        bottom: 64px;
+        border-right-width: 1px;
+        border-bottom-width: 1px
+    }
+
+.hm-win-read {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    font-family: var(--mono)
+}
+
+.hm-stage {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--soft)
+}
+
+.hm-depth {
+    text-align: right
+}
+
+    .hm-depth b {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.1
+    }
+
+    .hm-depth span {
+        display: block;
+        font-size: 9.5px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--muted)
+    }
+
+.hm-mode {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--spirit);
+    opacity: .85
+}
+
+.hm-win-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--soft);
+    background: linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 78%,transparent));
+    line-height: 1.8
+}
+
+    .hm-win-cap span {
+        color: var(--muted);
+        letter-spacing: .12em
+    }
+
+.hm-ico {
+    width: 14px;
+    height: 14px;
+    flex: none
+}
+/* прошлое / будущее */
+.hm-split {
+    display: grid;
+    grid-template-columns: 1fr 64px 1fr;
+    align-items: stretch
+}
+
+.hm-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp3)
+}
+
+.hm-k {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--acc,var(--violet))
+}
+
+.hm-p {
+    color: var(--soft);
+    font-size: 14.5px;
+    line-height: 1.7
+}
+
+.hm-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px
+}
+
+    .hm-list li {
+        position: relative;
+        padding-left: 20px;
+        color: var(--soft);
+        font-size: 13.5px;
+        line-height: 1.6
+    }
+
+        .hm-list li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: .62em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emf);
+            box-shadow: 0 0 8px color-mix(in srgb,var(--emf) 70%,transparent)
+        }
+
+.hm-list-rose li::before {
+    background: var(--uv);
+    box-shadow: 0 0 8px color-mix(in srgb,var(--uv) 70%,transparent)
+}
+
+.hm-axis {
+    position: relative;
+    display: grid;
+    place-items: center
+}
+
+.hm-line {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg,transparent,var(--emf),var(--amber),var(--uv),transparent)
+}
+
+.hm-node {
+    position: relative;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 5px color-mix(in srgb,var(--amber) 16%,transparent),0 0 22px var(--amber);
+    animation: hm-breathe 5.5s ease-in-out infinite
+}
+
+@keyframes hm-breathe {
+    0%,100% {
+        transform: scale(1);
+        opacity: 1
+    }
+
+    50% {
+        transform: scale(.82);
+        opacity: .72
+    }
+}
+/* тихая строка */
+.hm-quotesec {
+    padding: var(--sp8) 0
+}
+
+.hm-quoteblock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp4);
+    text-align: center;
+    isolation: isolate
+}
+
+.hm-qidx {
+    justify-content: center
+}
+
+.hm-quote {
+    position: relative;
+    font-family: var(--mono);
+    font-size: clamp(19px,3vw,31px);
+    line-height: 1.6;
+    color: var(--text);
+    max-width: 34ch;
+    margin: 0
+}
+
+    .hm-quote::after {
+        content: "";
+        position: absolute;
+        inset: -22% -16%;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--amber) 24%,transparent),transparent 70%);
+        animation: hm-glow 7s ease-in-out infinite
+    }
+
+    .hm-quote em {
+        font-style: normal;
+        color: var(--amber)
+    }
+
+@keyframes hm-glow {
+    0%,100% {
+        opacity: .5
+    }
+
+    50% {
+        opacity: 1
+    }
+}
+
+.hm-qsub {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+/* финал: горизонт событий */
+.hm-finale {
+    position: relative;
+    height: 175vh
+}
+
+.hm-finale-pin {
+    position: sticky;
+    top: calc(var(--header-h) + 9vh);
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp4);
+    text-align: center;
+    padding: 0 24px;
+    max-width: 820px;
+    margin: 0 auto;
+    text-shadow: 0 2px 20px color-mix(in srgb,var(--bg) 88%,transparent)
+}
+
+    .hm-finale-pin::before {
+        content: "";
+        position: absolute;
+        inset: -30px -48px;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse 70% 80% at 50% 42%,color-mix(in srgb,var(--bg) 74%,transparent),transparent 74%)
+    }
+
+    .hm-finale-pin h2 {
+        font-size: clamp(26px,4.4vw,46px)
+    }
+
+.hm-finale-note {
+    color: var(--soft);
+    font-size: clamp(14px,1.6vw,16.5px);
+    line-height: 1.75;
+    max-width: 62ch
+}
+
+.hm-sig {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--soft)
+}
+
+    .hm-sig i {
+        font-style: normal;
+        color: var(--amber);
+        margin: 0 8px
+    }
+/* ступени нагрузки */
+html[data-perf="mid"] .mk-aurora.a3 {
+    display: none
+}
+
+html[data-perf="low"] .mk-aurora {
+    animation: none
+}
+
+    html[data-perf="low"] .mk-aurora.a2, html[data-perf="low"] .mk-aurora.a3 {
+        display: none
+    }
+
+html[data-perf="low"] .mk-grain, html[data-perf="low"] .hm-hero-mark {
+    display: none
+}
+
+html[data-perf="low"] .hm-node, html[data-perf="low"] .hm-quote::after, html[data-perf="low"] .hm-live i {
+    animation: none
+}
+
+html[data-perf="low"] .hm-win {
+    background: none
+}
+
+html[data-perf="low"] .hm-finale-pin::before {
+    background: radial-gradient(ellipse 74% 84% at 50% 42%,color-mix(in srgb,var(--bg) 84%,transparent),transparent 76%)
+}
+/* адаптив */
+@media (max-width:1020px) {
+    .hm-hero-split {
+        grid-template-columns: 1fr
+    }
+
+    .hm-win {
+        min-height: 320px
+    }
+
+    .hm-hero-mark {
+        width: 260px;
+        height: 260px;
+        right: -50px
+    }
+}
+
+@media (max-width:760px) {
+    .hm-split {
+        grid-template-columns: 1fr;
+        gap: 0
+    }
+
+    .hm-axis {
+        height: 64px
+    }
+
+    .hm-line {
+        top: 50%;
+        bottom: auto;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        height: 1px;
+        transform: translateY(-50%);
+        background: linear-gradient(90deg,transparent,var(--emf),var(--amber),var(--uv),transparent)
+    }
+
+    .hm-finale {
+        height: 150vh
+    }
+
+    .hm-win-read {
+        top: 40px
+    }
+
+    .hm-depth b {
+        font-size: 18px
+    }
+
+    .hm-finale-pin {
+        top: calc(var(--header-h) + 5vh)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .hm-node, .hm-quote::after, .hm-live i {
+        animation: none
+    }
+
+    .hm-hero-mark {
+        transform: none !important
+    }
+
+    .hm-space, .hm-bh {
+        transition: none
+    }
+}
+
+@media print {
+    .hm-space, .hm-bh, .hm-vignette, .hm-win, .hm-finale {
+        display: none !important
+    }
+
+    .hm-finale {
+        height: auto
+    }
+
+    .hm-finale-pin {
+        position: static
+    }
+}

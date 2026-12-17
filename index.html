@@ -1,1 +1,170 @@
-Пока что тут ничё неть....
+<!doctype html>
+<html lang="ru" data-theme="dark" data-page="home">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NibaLlJ — Главная</title>
+    <meta name="description" content="Личный сайт NibaLlJ: тихая витрина разработчика, его сообществ и миров. Космос, найденное прошлое и потерянное будущее — на одной странице.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2304060F'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23000'/%3E%3Cellipse cx='12' cy='12' rx='8' ry='2.6' fill='none' stroke='%23E8B45A' stroke-width='1.4'/%3E%3Cpath d='M12 2v4M12 18v4' stroke='%237FB4E8' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link id="nb-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link id="nb-theme" rel="stylesheet" href="tool/theme.css?v=2">
+    <link rel="stylesheet" href="tool/pages/home.css?v=2">
+    <script src="cfg.js?v=2"></script>
+    <script src="tool/boot.js?v=2"></script>
+</head>
+<body data-totop id="top">
+    <script src="tool/header.js?v=2"></script>
+
+    <div class="mk-bg" aria-hidden="true">
+        <span class="mk-aurora a1"></span><span class="mk-aurora a2"></span><span class="mk-aurora a3"></span>
+        <span class="mk-grain"></span>
+    </div>
+    <canvas class="hm-space" id="hmSpace" aria-hidden="true"></canvas>
+    <div class="hm-vignette" aria-hidden="true"></div>
+    <div class="mk-progress" data-mk-progress><i></i></div>
+
+    <main id="main">
+
+        <!-- ГЕРОЙ: рассказ слева · окно в небо справа -->
+        <section class="mk-section hm-hero" data-hue="222">
+            <div class="mk-wrap wide">
+                <span class="hm-hero-mark" id="hmMark" aria-hidden="true">
+                    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
+                        <path d="M100 100c0-14 12-26 26-26s26 12 26 26-12 30-30 30-38-14-38-34 16-42 40-42 46 18 46 44-20 50-48 50" />
+                        <path d="M100 100c0 14-12 26-26 26s-26-12-26-26 12-30 30-30 38 14 38 34-16 42-40 42-46-18-46-44 20-50 48-50" />
+                        <circle cx="100" cy="100" r="5" fill="currentColor" stroke="none" />
+                    </svg>
+                </span>
+                <div class="hm-hero-split">
+                    <div class="mk-hero reveal">
+                        <p class="mk-eyebrow"><i class="mk-dot"></i>Скучный мир • Весёлое прошлое</p>
+                        <h1>NibaLlJ</h1>
+                        <p class="hm-sub">млечный путь в млечное далёко</p>
+                        <p class="mk-quote hm-ledequote">
+                            «Стена из тумана, холодный камень,<br>
+                            Ладонь приложу — и угаснет пламя.<br>
+                            Быть тенью дороги иль вечным днём?<br>
+                            Мы входим в неё — и уже не ждём».
+                        </p>
+                        <p class="mk-lede">Это тихая витрина человека, который собирает своё прошлое и своё будущее на одной маленькой странице. Здесь возможно есть: кто такой NibaLlJ, что он строит, чем живёт и во что старается верить, даже когда верится плохо. И почему потеря веры его не убила.</p>
+                        <div class="mk-meta">
+                            <span><b>Простой и Тихий</b><span>наверное...</span></span>
+                            <span><b>Весёлый</b><span>и грустный..</span></span>
+                            <span><b>Радостный</b><span>и одинокий...</span></span>
+                        </div>
+                    </div>
+                    <div class="hm-win reveal" style="--d:120ms" role="img" aria-label="Окно в небо: звёздное поле, меняющееся по мере прокрутки страницы">
+                        <div class="hm-win-top">
+                            <span>окно в небо · наблюдение</span>
+                            <span class="hm-live"><i></i>дрейф идёт</span>
+                        </div>
+                        <span class="hm-cross h" aria-hidden="true"></span>
+                        <span class="hm-cross v" aria-hidden="true"></span>
+                        <span class="hm-tick tl" aria-hidden="true"></span><span class="hm-tick tr" aria-hidden="true"></span>
+                        <span class="hm-tick bl" aria-hidden="true"></span><span class="hm-tick br" aria-hidden="true"></span>
+                        <div class="hm-win-read">
+                            <span class="hm-stage" id="hmStage">сектор 00 · тишина</span>
+                            <span class="hm-depth"><b id="hmDepth">0%</b><span>глубина погружения</span></span>
+                        </div>
+                        <div class="hm-win-cap">млечное прошлое • потерянное будущее<br><span id="hmCoord">условные координаты · 00h 00m · +00°</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 КТО ЭТО -->
+        <section class="mk-section" data-hue="210" style="--acc:var(--spirit)">
+            <div class="mk-wrap">
+                <div class="mk-sec-head reveal">
+                    <span class="mk-sec-idx">01 / кто это</span>
+                    <h2>Общее, без деталей</h2>
+                    <p class="mk-sec-sub">Четыре тихих факта о человеке за ником. Остальное живёт в своих разделах — здесь только силуэт.</p>
+                </div>
+                <div class="mk-grid c2">
+                    <article class="mk-card reveal" style="--acc:var(--spirit);--d:0ms">
+                        <span class="mk-kicker"><svg class="hm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12" /></svg>свой бот</span>
+                        <h3>Пишет и растит</h3>
+                        <p>Приватный Discord-бот вырос из одного файла в целую экосистему: экономика, ранги, подписки и автономные системы под капотом. Код для него — не спорт, а способ сделать чужой вечер чуть теплее и чуть менее одиноким.</p>
+                    </article>
+                    <article class="mk-card reveal" style="--acc:var(--emf);--d:60ms">
+                        <span class="mk-kicker"><svg class="hm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="10" r="2.4" /><path d="M3.5 19c1-3.4 3-5 5.5-5s4.5 1.6 5.5 5M14.5 15.4c.8-.6 1.6-.9 2.5-.9 2 0 3.6 1.3 4.4 3.9" /></svg>сообщества</span>
+                        <h3>Ведёт и веселит</h3>
+                        <p>Ведёт разного рода сообщества: следит за порядком, шутит, вытаскивает людей из тишины и часто показывает себя нейтрально-позитивным человеком. Без громкого оптимизма — но с теплом, которого хватает на всех, кто остался.</p>
+                    </article>
+                    <article class="mk-card reveal" style="--acc:var(--violet);--d:0ms">
+                        <span class="mk-kicker"><svg class="hm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" /><ellipse cx="12" cy="12" rx="9" ry="3.4" /><path d="M12 3v2M12 19v2" /></svg>миры</span>
+                        <h3>Строит вселенные</h3>
+                        <p>Вымышленные миры для игры с друзьями: эпохи, иерархии, технологии и внутренняя логика, которую можно проверять как настоящую. Миры, в которых порядок появляется именно там, где его не хватило в реальности.</p>
+                    </article>
+                    <article class="mk-card reveal" style="--acc:var(--amber);--d:60ms">
+                        <span class="mk-kicker"><svg class="hm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z" /></svg>характер</span>
+                        <h3>Тихий, но не погасший</h3>
+                        <p>Амбиверт: может молчать часами и может держать разговор до утра. Любит космос, хорроры и загадочность. Верит, что надеяться, верить и хотеть — уже половина пути, а вторую половину можно дойти медленно.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 ПРОШЛОЕ И БУДУЩЕЕ -->
+        <section class="mk-section hm-splitsec" data-hue="262" style="--acc:var(--violet)">
+            <div class="mk-wrap">
+                <div class="mk-sec-head reveal">
+                    <span class="mk-sec-idx">02 / прошлое и будущее</span>
+                    <h2>Две половины одной тишины</h2>
+                    <p class="mk-sec-sub">Между ними — тонкая линия и одна тёплая точка. Всё, что удалось сохранить, и всё, что растворилось по дороге.</p>
+                </div>
+                <div class="hm-split">
+                    <div class="mk-panel reveal hm-side">
+                        <span class="mk-kicker hm-k" style="--acc:var(--emf)">найденное прошлое</span>
+                        <h3>То, что осталось при нём</h3>
+                        <p class="hm-p">Прошлое не переписать. Но его можно найти, поднять из пыли и держать при себе — как фотографию, которая пережила переезд.</p>
+                        <ul class="hm-list">
+                            <li>первые строки кода, которые всё ещё работают</li>
+                            <li>первые серверы и люди, которые остались</li>
+                            <li>привычка доделывать начатое, даже когда никто не смотрит</li>
+                        </ul>
+                    </div>
+                    <div class="hm-axis" aria-hidden="true"><i class="hm-line"></i><i class="hm-node"></i></div>
+                    <div class="mk-panel reveal hm-side" style="--d:80ms">
+                        <span class="mk-kicker hm-k" style="--acc:var(--uv)">потерянное будущее</span>
+                        <h3>То, что не наступило</h3>
+                        <p class="hm-p">Будущее теряется легко и без звука. Поэтому здесь оно записано словами — чтобы не потеряться совсем и когда-нибудь найтись снова.</p>
+                        <ul class="hm-list hm-list-rose">
+                            <li>планы, которые растворились по дороге</li>
+                            <li>слова, которые так и не были сказаны</li>
+                            <li>будущее, которое не наступило — и то, что ещё теплится</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 ТИХАЯ СТРОКА -->
+        <section class="mk-section hm-quotesec" data-hue="38" style="--acc:var(--amber)">
+            <div class="mk-wrap">
+                <div class="hm-quoteblock reveal">
+                    <span class="mk-sec-idx hm-qidx">03 / надежда последняя</span>
+                    <p class="hm-quote">Мир одинокий и грустный. <em>Верить, хотеть и бояться</em> - Способ загнать себя в ловушку. <em>Не верьте</em> и <em>не бойтесь</em>. И главное... <em>Не теряйте себя</em>.</p>
+                    <p class="hm-qsub">Однажды мир закончится, как и кончается всё в этом мире. Пора просто отдохнуть от веры.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 ГОРИЗОНТ: КВАЗАР -->
+        <section class="hm-finale" data-hue="222">
+            <div class="hm-finale-pin">
+                <span class="mk-sec-idx reveal">04 / горизонт событий</span>
+                <h2 class="reveal" style="--d:60ms">Точка Невозврата</h2>
+                <p class="hm-finale-note reveal" style="--d:120ms">Вы когда-нибудь думали, почему Чёрная Дыра способна выбрасывать свет назад? Сама смерть, пустота, дверь в никуда, отталкивает то, что хочет поглощать. Как и вы, когда дело доходит до ваших интересов.</p>
+                <p class="hm-sig reveal" style="--d:180ms">Бесконечное будущее <i>•</i> Короткое настоящее</p>
+            </div>
+        </section>
+
+    </main>
+    <div id="nb-footer"></div>
+    <script src="tool/pages/home.js?v=2" defer></script>
+    <script src="tool/footer.js?v=2" defer></script>
+</body>
+</html>

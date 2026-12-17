@@ -1,0 +1,53 @@
+/* tool/icons.css — значки и базовые корректировки. */
+[hidden] {
+    display: none !important
+}
+
+.mk-ico {
+    display: inline-flex;
+    width: var(--is,16px);
+    height: var(--is,16px);
+    flex: none;
+    vertical-align: -3px;
+    line-height: 0;
+    color: inherit
+}
+
+    .mk-ico svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible
+    }
+
+.mk-ico-fb {
+    color: var(--muted);
+    opacity: .8
+}
+
+.mk-badge .mk-ico, .mk-tag .mk-ico {
+    opacity: .95
+}
+
+.mk-meta .mk-ico, .mk-stat .mk-ico {
+    color: var(--acc,var(--em))
+}
+
+.mk-ico-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: var(--glass);
+    transition: all var(--dur2) var(--ease)
+}
+
+    .mk-ico-btn:hover {
+        color: var(--em);
+        border-color: var(--em);
+        transform: translateY(-2px)
+    }
