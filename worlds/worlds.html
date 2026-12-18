@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-page="worlds">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ролевые Проекты</title>
+    <meta name="description" content="Миры, которые NibaLlJ строит для игры с друзьями: каждый со своей логикой, иерархией и правилами.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23030A18'/%3E%3Ccircle cx='12' cy='12' r='7.6' fill='none' stroke='%23BFE0FF' stroke-width='1.2'/%3E%3Cpath d='M12 4.6 18.2 15.8 5.8 15.8Z' fill='none' stroke='%234DA3FF' stroke-width='1.1'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23EAF6FF'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link id="nb-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link id="nb-theme" rel="stylesheet" href="../tool/theme.css">
+    <link rel="stylesheet" href="../tool/pages/worlds.css?v=1">
+    <script src="../cfg.js"></script>
+    <script src="../tool/boot.js"></script>
+</head>
+<body data-totop id="top">
+    <script src="../tool/header.js"></script>
+
+    <canvas class="wr-sky" id="wrSky" aria-hidden="true"></canvas>
+    <div class="wr-glow" aria-hidden="true"></div>
+    <div class="wr-light" id="wrLight" aria-hidden="true"></div>
+    <div class="wr-grain" aria-hidden="true"></div>
+    <div class="mk-progress" data-mk-progress><i></i></div>
+
+    <main id="main">
+
+        <section class="wr-hero-sec" data-hue="210">
+            <div class="wr-wrap wide">
+                <nav class="wr-crumbs" aria-label="Хлебные крошки"><a href="../index.html">~</a><i>/</i><b>ролевые проекты</b></nav>
+                <div class="wr-hero">
+
+                    <div class="wr-head reveal">
+                        <p class="wr-eyebrow"><i class="wr-dot"></i>ролевые проекты · астарот на пределе</p>
+                        <h1>Ролевые Проекты</h1>
+                    </div>
+
+                    <div class="wr-seal-col">
+                        <div class="wr-seal" role="img" aria-label="Раскалённая печать Астарот">
+                            <span class="wr-seal-halo" aria-hidden="true"></span>
+                            <span class="wr-seal-core" aria-hidden="true"></span>
+                            <canvas id="wrSeal" aria-hidden="true"></canvas>
+                            <img id="wrSealImg" src="../image/astarot_limit.png" alt="" decoding="async" hidden>
+                            <span class="wr-flare" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="wr-body">
+                        <p class="wr-lede reveal" style="--d:60ms">Миры, которые он строит не для публики, а для игры с друзьями. Каждый со своей логикой, иерархией и правилами, которые можно проверять как настоящие. Какие-то живут годами, какие-то обрываются на пол пути. Здесь лежат все.</p>
+                        <div class="wr-chips reveal" style="--d:120ms">
+                            <span class="wr-chip"><span>состояние</span><b>горит</b></span>
+                            <span class="wr-chip"><span>температура</span><b>триллионы градусов</b></span>
+                            <span class="wr-chip"><span>записей</span><b id="wrCount">0</b></span>
+                        </div>
+                        <p class="wr-state reveal" style="--d:180ms">Печать раскалена. Несколько триллионов градусов бывают только в один момент — перед последним ударом. Всё, что ниже, собрано вокруг этого момента.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="wr-section" data-hue="210" style="--acc:var(--beam)">
+            <div class="wr-wrap">
+                <div class="wr-sec-head reveal">
+                    <span class="wr-idx">01 / миры</span>
+                    <h2>Что здесь горит</h2>
+                    <p class="wr-sub">Плиты ведут в подкатегории. Всё остальное остаётся внутри самих миров.</p>
+                </div>
+                <div class="wr-tiles" id="wrTiles"></div>
+            </div>
+        </section>
+
+        <section class="wr-finale" data-hue="210">
+            <div class="wr-wrap">
+                <div class="wr-finale-in reveal">
+                    <span class="wr-idx">02 / предел</span>
+                    <h2>Момент перед ударом</h2>
+                    <p>Предел — это не конец. Это точка, в которой либо всё гаснет, либо становится достаточно ярким, чтобы его увидели через полвселенной. Не все выбрали второе.</p>
+                    <p class="wr-sig">последний удар совсем скоро</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <div id="nb-footer"></div>
+    <script src="../tool/pages/worlds.js?v=1" defer></script>
+    <script src="../tool/footer.js" defer></script>
+</body>
+</html>

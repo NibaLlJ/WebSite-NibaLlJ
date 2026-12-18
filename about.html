@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-page="about">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Об NibaLlJ</title>
+    <meta name="description" content="Об NibaLlJ: кто он, чем занят, что для него нормально. Тихая страница без спешки.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23070409'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23FF2A1F' stroke-width='1.3'/%3E%3Cpath d='M12 4.4 18.6 16.2 5.4 16.2Z' fill='none' stroke='%23FF2A1F' stroke-width='1.1'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='none' stroke='%23FF6A4D' stroke-width='1.1'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link id="nb-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link id="nb-theme" rel="stylesheet" href="tool/theme.css">
+    <link rel="stylesheet" href="tool/pages/about.css?v=1">
+    <script src="cfg.js"></script>
+    <script src="tool/boot.js"></script>
+</head>
+<body data-totop id="top">
+    <script src="tool/header.js"></script>
+
+    <canvas class="ab-sky" id="abSky" aria-hidden="true"></canvas>
+    <div class="ab-spill" aria-hidden="true"></div>
+    <div class="ab-light" id="abLight" aria-hidden="true"></div>
+    <div class="ab-grain" aria-hidden="true"></div>
+    <div class="mk-progress" data-mk-progress><i></i></div>
+
+    <main id="main">
+
+        <section class="ab-hero-sec" data-hue="352">
+            <div class="ab-wrap wide">
+                <div class="ab-hero">
+
+                    <div class="ab-head reveal">
+                        <p class="ab-eyebrow"><i class="ab-dot"></i>об niballj · астарот на защите</p>
+                        <h1>Об NibaLlJ</h1>
+                    </div>
+
+                    <div class="ab-seal-col">
+                        <div class="ab-seal-par" id="abSealPar">
+                            <div class="ab-seal-tilt" id="abSealTilt">
+                                <div class="ab-seal" role="img" aria-label="Печать Астарот">
+                                    <span class="ab-seal-glow" aria-hidden="true"></span>
+                                    <canvas id="abSeal" aria-hidden="true"></canvas>
+                                    <img id="abSealImg" src="image/astarot.png" alt="" decoding="async" hidden>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ab-body">
+                        <p class="ab-lede reveal" style="--d:60ms">На этой странице можно узнать, кто такой NibaLlJ за экраном, чем он жил, и почему придуманный лор в голове стал его любимым.</p>
+                        <div class="ab-chips reveal" style="--d:120ms">
+                            <span class="ab-chip"><span>интересы</span><b>разработка</b></span>
+                            <span class="ab-chip"><span>шансы</span><b>отсутствуют</b></span>
+                            <span class="ab-chip"><span>желание</span><b>не умереть</b></span>
+                        </div>
+                        <figure class="ab-quote ab-quote-lead reveal" style="--d:180ms">
+                            <span class="ab-q-mark" aria-hidden="true">«</span>
+                            <blockquote>Боюсь ли я? Нет. Я не хочу бояться, и поэтому не боюсь. Для меня это бессмысленно. Страх — это тень угрозы. Мне никогда ничего не угрожало и не будет угрожать. Я чувствую себя как дома. Везде. Всегда.</blockquote>
+                            <figcaption>— Гюнтер О'дим</figcaption>
+                        </figure>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="ab-section" data-hue="352" style="--acc:var(--seal)">
+            <div class="ab-wrap">
+                <div class="ab-sec-head reveal">
+                    <span class="ab-idx">01 / кто это</span>
+                    <h2>Коротко и по делу</h2>
+                    <p class="ab-sub">Факты, которые могли бы быть интересны.</p>
+                </div>
+                <div class="ab-cards c2">
+                    <article class="ab-card reveal" style="--acc:var(--cold)">
+                        <span class="ab-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" /><path d="M9 4v14" /></svg>учёба</span>
+                        <h3>Информационная Безопасность</h3>
+                        <p>Второй курс, на котором изучает то, что в будущем заменят нейросети. Так или иначе, главное пережить.</p>
+                    </article>
+                    <article class="ab-card reveal" style="--acc:var(--seal);--d:60ms">
+                        <span class="ab-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12" /></svg>ремесло</span>
+                        <h3>Разработка всякого</h3>
+                        <p>Python, disnake, SQLite, html... Свой Discord-бот живёт модулями, базами и автономными системами. Казалось бы, идеальная жизнь. Могла бы быть.</p>
+                    </article>
+                    <article class="ab-card reveal" style="--acc:var(--jade);--d:0ms">
+                        <span class="ab-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="10" r="2.4" /><path d="M3.5 19c1-3.4 3-5 5.5-5s4.5 1.6 5.5 5M14.5 15.4c.8-.6 1.6-.9 2.5-.9 2 0 3.6 1.3 4.4 3.9" /></svg>сообщества</span>
+                        <h3>Миры внутри Discord</h3>
+                        <p>Ведёт, строит, теряет, хочет. Построил свой сервер, где всё красиво, и никому не нужно. Ничего не меняется.</p>
+                    </article>
+                    <article class="ab-card reveal" style="--acc:var(--violet);--d:60ms">
+                        <span class="ab-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" /><ellipse cx="12" cy="12" rx="9" ry="3.4" /><path d="M12 3v2M12 19v2" /></svg>интересы</span>
+                        <h3>Космос, хорроры, загадочность</h3>
+                        <p>Быть в пустоте среди галактик, видеть смерть мира и рождение нового - то, чего никогда не случится</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="ab-inter" data-hue="212" style="--acc:var(--cold)">
+            <div class="ab-wrap">
+                <figure class="ab-quote ab-quote-river reveal">
+                    <div class="ab-river-wrap" aria-hidden="true"><canvas id="abRiver"></canvas></div>
+                    <div class="ab-quote-in">
+                        <span class="ab-q-mark" aria-hidden="true">«</span>
+                        <blockquote style="margin-top: 18px;">Время — это не дорога. Не тропа, по которой ты идёшь, видя лишь следующий шаг. Время — это река. Большая. Широкая. С течениями, которые не видны тому, кто стоит на берегу и смотрит только на поверхность.</blockquote>
+                        <figcaption>— Гюнтер О'дим</figcaption>
+                    </div>
+
+                </figure>
+            </div>
+        </section>
+
+        <section class="ab-section" data-hue="286" style="--acc:var(--violet)">
+            <div class="ab-wrap">
+                <div class="ab-sec-head reveal">
+                    <span class="ab-idx">02 / характер</span>
+                    <h2>Как он устроен</h2>
+                    <p class="ab-sub">Без разборов и толкований. Просто то, что есть.</p>
+                </div>
+                <div class="ab-cols">
+                    <div class="ab-panel reveal">
+                        <span class="ab-kicker">амбиверт</span>
+                        <h3>И тишина, и разговор до утра</h3>
+                        <p>Может молчать часами и может держать разговор до рассвета. И то и другое — не поза, а состояние. Переключается само, без предупреждения и без объяснений.</p>
+                        <p>Чаще нейтрально-позитивный: без громкого оптимизма, но с теплом, которого хватает на тех, кто остался рядом.</p>
+                    </div>
+                    <div class="ab-panel reveal" style="--d:80ms">
+                        <span class="ab-kicker">тихие правила</span>
+                        <ol class="ab-list">
+                            <li><span class="n">01</span><span>Праздники не считает обязательными. День рождения для него — обычный день, а не событие.</span></li>
+                            <li><span class="n">02</span><span>Подарки ставят в неловкое положение: получать тяжело, дарить ещё тяжелее, если нечем ответить.</span></li>
+                            <li><span class="n">03</span><span>Не любит громкий оптимизм. Спокойное «нормально» честнее, чем фальшивое «всё отлично».</span></li>
+                            <li><span class="n">04</span><span>Шутит часто. Это не маска — просто способ сделать чужой вечер легче.</span></li>
+                        </ol>
+                    </div>
+                </div>
+                <br>
+                <p class="ab-note reveal" style="--acc:var(--rose)">Грусть для него не поломка и не диагноз. Это фон, на котором остальное видно лучше.</p>
+            </div>
+        </section>
+
+        <section class="ab-section" data-hue="32" style="--acc:var(--amber)">
+            <div class="ab-wrap">
+                <div class="ab-sec-head reveal">
+                    <span class="ab-idx">03 / чем живёт</span>
+                    <h2>Игры, в которые он возвращается</h2>
+                    <p class="ab-sub">Часы в играх лучше не считать, чтобы не понять, насколько виртуальный мир лучше.</p>
+                </div>
+                <div class="ab-games">
+                    <article class="ab-game reveal" style="--gc:var(--amber)">
+                        <b>War Thunder</b>
+                        <p>ТРБ и АРБ стандарт, когда хочется быстрого и близкого общения с другими людьми. Очень близкого</p>
+                        <div class="ab-tags"><span>симулятор</span><span>отсоса</span></div>
+                    </article>
+                    <article class="ab-game reveal" style="--gc:var(--cold);--d:60ms">
+                        <b>Phasmophobia</b>
+                        <p>Веселье, аутизм и отсутствие логики. Только в этой игре можно подумать, что общаешься с неадекватом.</p>
+                        <div class="ab-tags"><span>хоррор</span><span>неадекватность</span></div>
+                    </article>
+                    <article class="ab-game reveal" style="--gc:var(--jade);--d:120ms">
+                        <b>Метро</b>
+                        <p>«2033», «Last Light» и «Exodus». Последняя — лучшая и любимая часть, в которой можно ощутить себя одиноким.</p>
+                        <div class="ab-tags"><span>одиночество</span><span>атмосфера</span></div>
+                    </article>
+                    <article class="ab-game reveal" style="--gc:var(--seal);--d:0ms">
+                        <b>God of War (2018)</b>
+                        <p>То, что поменяло мнение о богах, и то, что помогло лучше создавать мир в своей голове.</p>
+                        <div class="ab-tags"><span>божество</span></div>
+                    </article>
+                    <article class="ab-game reveal" style="--gc:var(--rose);--d:60ms">
+                        <b>A Plague Tale: Innocence</b>
+                        <p>Одиночество, потерянность, страх. Мир, где всё пошло ужасно, и где ощущаешь себя в очень сложной ситуации.</p>
+                        <div class="ab-tags"><span>сюжет</span><span>потерянность</span></div>
+                    </article>
+                    <article class="ab-game reveal" style="--gc:var(--violet);--d:120ms">
+                        <b>The Witcher 3</b>
+                        <p>Просто мир, где можно ощутить себя локальным богом, поставив разные моды и став самым сильным ведьмаком.</p>
+                        <div class="ab-tags"><span>магия</span><span>веселье</span></div>
+                    </article>
+                </div>
+                <br>
+                <p class="ab-note reveal" style="--acc:var(--amber)">Шутеры не то. Симуляторы намного лучше, поскольку вся симуляция подыгрывает, чтобы ты ощутил себя реальным.</p>
+            </div>
+        </section>
+
+        <section class="ab-inter" data-hue="352" style="--acc:var(--seal)">
+            <div class="ab-wrap">
+                <figure class="ab-quote ab-quote-mirror reveal">
+                    <div class="ab-mirror" id="abMirror">
+                        <span class="ab-shard s1" aria-hidden="true"></span>
+                        <span class="ab-shard s2" aria-hidden="true"></span>
+                        <span class="ab-shard s3" aria-hidden="true"></span>
+                        <span class="ab-shard s4" aria-hidden="true"></span>
+                        <span class="ab-mirror-glow" aria-hidden="true"></span>
+                        <svg class="ab-cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M50 0 47 34 22 52 0 58M47 34 70 44 100 38M47 34 55 68 38 100M55 68 82 78 100 96M55 68 62 100" />
+                        </svg>
+                        <div class="ab-quote-in">
+                            <span class="ab-q-mark" aria-hidden="true">«</span>
+                            <blockquote class="ab-verse">
+                                <span>Цель — это пламя, что жжёт внутри,</span>
+                                <span>Ты в зеркало треснутое смотри.</span>
+                                <span>Пока бьётся сердце — бежит поток,</span>
+                                <span>А я лишь узор на её листе — сток...</span>
+                            </blockquote>
+                            <figcaption>— Гюнтер О'дим</figcaption>
+                        </div>
+                    </div>
+                </figure>
+            </div>
+        </section>
+
+        <section class="ab-finale" data-hue="352">
+            <div class="ab-finale-echo" aria-hidden="true"><canvas id="abSealEcho"></canvas></div>
+            <div class="ab-wrap">
+                <div class="ab-finale-in reveal">
+                    <span class="ab-idx">04 / конец будущего</span>
+                    <h2>Гюнтер О'дим однажды сказал:</h2>
+                    <p><i>«Зеркало не служит лицу. Лицо не служит зеркалу. Но без одного другое теряет смысл.»</i></p>
+                    <p>Однажды каждый поймёт смысл этих фраз</p>
+                    <p class="ab-finale-sig">VIRTUAL · REALITY</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <div id="nb-footer"></div>
+    <script src="tool/pages/about.js?v=1" defer></script>
+    <script src="tool/footer.js" defer></script>
+</body>
+</html>

@@ -28,7 +28,7 @@ window.NB = {
     /* КАТЕГОРИИ: href — страница категории, items — выпадающий список. +1 строка = +1 подкатегория. */
     categories: [
         {
-            id: "projects", label: "Личные Проекты", short: "Проекты", href: "projects.html", icon: "1564623923444711534.png",
+            id: "projects", label: "Личные Проекты", short: "Проекты", href: "projects/projects.html", icon: "1564623923444711534.png",
             items: [
                 { label: "Бот Мимик", href: "projects/mimik.html", note: "Приватный Discord-бот с потерянным будущим", icon: "1564623921574060072.png" },
                 { label: "Сайты и Партнёры", href: "projects/sites.html", note: "Сайты разработчика и партнёры бота", icon: "1473968388203085935.png" },
@@ -37,13 +37,13 @@ window.NB = {
             ]
         },
         {
-            id: "worlds", label: "Ролевые Проекты", short: "Ролевые", href: "worlds.html", icon: "1564615142539268216.png",
+            id: "worlds", label: "Ролевые Проекты", short: "Ролевые", href: "worlds/worlds.html", icon: "1564615142539268216.png",
             items: [
                 { label: "VIRTUAL REALITY", href: "worlds/virtual-reality.html", note: "Самый масштабный РП мир в истории BeamNG, брошенный на пол пути", icon: "1473968396050890891.png" },
             ]
         },
         {
-            id: "dreams", label: "Несбывшиеся Мечты", short: "Мечты", href: "dreams.html", icon: "1506868141219647528.png",
+            id: "dreams", label: "Несбывшиеся Мечты", short: "Мечты", href: "dreams/dreams.html", icon: "1506868141219647528.png",
             items: [
                 { label: "Блогерство", href: "dreams/youtube.html", note: "Попытка быть великим, не имея никакого таланта в монтаже", icon: "1506690947738763294.png" },
             ]

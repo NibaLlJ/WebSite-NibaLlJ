@@ -1,0 +1,989 @@
+/* tool/pages/projects.css — «Личные Проекты»: страница красится из текущей аватарки.
+--prj-1/2/3 ставит projects.js после выборки цвета из image/avatar.png; ниже — тёплый откат,
+пока картинка не прочиталась. Аватар — скруглённый квадрат под углом, растворяется в страницу. */
+html[data-page="projects"]:not([data-theme="light"]) {
+    --prj-1: #C4453A;
+    --prj-2: #2E6B4F;
+    --prj-3: #E8B45A;
+    --bg: #0A0708;
+    --bg2: #120C0D;
+    --surface: #180F10;
+    --overlay: #201415;
+    --scrim: rgba(6,3,4,.8);
+    --violet: var(--prj-2);
+    --uv: var(--prj-1);
+    --spirit: var(--prj-3);
+    --emf: #4A7A5C;
+    --amber: #B8862F;
+    --blood: #7A1F1F;
+    --text: #F2E9E4;
+    --soft: #BCA9A2;
+    --muted: #7E6B66;
+    --line: rgba(242,233,228,.11);
+    --line2: rgba(242,233,228,.24);
+    --glass: rgba(242,233,228,.04);
+    --glass2: rgba(242,233,228,.08);
+    --pill: linear-gradient(120deg,var(--prj-1),var(--prj-2));
+    --hue: 4;
+    --maxw: 1160px;
+    --maxw-wide: 1380px;
+    --body: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display: "Unbounded","Manrope",system-ui,sans-serif;
+    --mono: "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+    --r-sm: 9px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 24px;
+    --ease: cubic-bezier(.22,.9,.28,1);
+    --dur1: .2s;
+    --dur2: .36s;
+    --dur3: .7s;
+    --sh1: 0 6px 18px rgba(0,0,0,.5);
+    --sh2: 0 18px 44px rgba(0,0,0,.6);
+    --sb-track: rgba(242,233,228,.07);
+    --sb-thumb: linear-gradient(180deg,var(--prj-1),var(--prj-2));
+    --sb-thumb-h: linear-gradient(180deg,var(--prj-3),var(--prj-1));
+    --grain: .035;
+    --bokeh: .5;
+    color-scheme: dark;
+}
+
+html[data-page="projects"][data-theme="light"] {
+    --prj-1: #B03A2E;
+    --prj-2: #255940;
+    --prj-3: #A8742A;
+    --bg: #F4EFEA;
+    --bg2: #FFFFFF;
+    --surface: #FFFFFF;
+    --overlay: #FFFFFF;
+    --scrim: rgba(50,30,26,.4);
+    --violet: var(--prj-2);
+    --uv: var(--prj-1);
+    --spirit: var(--prj-3);
+    --emf: #1F8A5F;
+    --amber: #8A6218;
+    --blood: #6B1414;
+    --text: #201512;
+    --soft: #4E3B34;
+    --muted: #77635C;
+    --line: rgba(60,36,30,.16);
+    --line2: rgba(60,36,30,.3);
+    --glass: rgba(60,36,30,.05);
+    --glass2: rgba(60,36,30,.09);
+    --pill: linear-gradient(120deg,var(--prj-1),var(--prj-2));
+    --hue: 4;
+    --maxw: 1160px;
+    --maxw-wide: 1380px;
+    --body: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display: "Unbounded","Manrope",system-ui,sans-serif;
+    --mono: "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+    --r-sm: 9px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 24px;
+    --ease: cubic-bezier(.22,.9,.28,1);
+    --dur1: .2s;
+    --dur2: .36s;
+    --dur3: .7s;
+    --sh1: 0 6px 16px rgba(50,30,26,.1);
+    --sh2: 0 16px 36px rgba(50,30,26,.14);
+    --sb-track: rgba(60,36,30,.08);
+    --sb-thumb: linear-gradient(180deg,var(--prj-1),var(--prj-2));
+    --sb-thumb-h: linear-gradient(180deg,var(--prj-3),var(--prj-1));
+    --grain: .02;
+    --bokeh: .2;
+    color-scheme: light;
+}
+
+html[data-page="projects"] {
+    background: var(--bg);
+    scroll-behavior: smooth
+}
+
+    html[data-page="projects"] body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.65;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden
+    }
+
+    html[data-page="projects"] main {
+        position: relative;
+        z-index: 1;
+        flex: 1 0 auto;
+        width: 100%
+    }
+
+    html[data-page="projects"] #nb-footer, html[data-page="projects"] #mimik-footer {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        margin-top: auto
+    }
+
+    html[data-page="projects"] *, html[data-page="projects"] *::before, html[data-page="projects"] *::after {
+        box-sizing: border-box
+    }
+
+    html[data-page="projects"] * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--prj-1) var(--sb-track)
+    }
+
+    html[data-page="projects"] ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px
+    }
+
+    html[data-page="projects"] ::-webkit-scrollbar-track {
+        background: var(--sb-track);
+        border-radius: 99px
+    }
+
+    html[data-page="projects"] ::-webkit-scrollbar-thumb {
+        background: var(--sb-thumb);
+        border-radius: 99px;
+        border: 2px solid transparent;
+        background-clip: padding-box
+    }
+
+        html[data-page="projects"] ::-webkit-scrollbar-thumb:hover {
+            background: var(--sb-thumb-h);
+            background-clip: padding-box
+        }
+
+    html[data-page="projects"] ::selection {
+        background: color-mix(in srgb,var(--prj-1) 42%,transparent);
+        color: #fff
+    }
+
+    html[data-page="projects"] [id] {
+        scroll-margin-top: calc(var(--header-h,76px) + 20px)
+    }
+
+    html[data-page="projects"] :focus-visible {
+        outline: 2px solid var(--prj-1);
+        outline-offset: 3px;
+        border-radius: 8px
+    }
+
+    html[data-page="projects"] h1, html[data-page="projects"] h2, html[data-page="projects"] h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        line-height: 1.14;
+        margin: 0;
+        letter-spacing: -.02em
+    }
+
+    html[data-page="projects"] h1 {
+        font-size: clamp(29px,4.6vw,50px)
+    }
+
+    html[data-page="projects"] h2 {
+        font-size: clamp(20px,2.7vw,30px)
+    }
+
+    html[data-page="projects"] p {
+        margin: 0
+    }
+
+    html[data-page="projects"] b, html[data-page="projects"] strong {
+        font-weight: 800;
+        color: var(--text)
+    }
+
+    html[data-page="projects"] .mk-bg {
+        display: none
+    }
+/* слои */
+.prj-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none
+}
+
+.prj-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--bokeh);
+    background: radial-gradient(ellipse 58% 46% at 74% 24%,color-mix(in srgb,var(--prj-1) 26%,transparent),transparent 66%),radial-gradient(ellipse 76% 58% at 16% 86%,color-mix(in srgb,var(--prj-2) 18%,transparent),transparent 70%)
+}
+
+.prj-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+/* каркас */
+.prj-wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px
+}
+
+    .prj-wrap.wide {
+        max-width: var(--maxw-wide)
+    }
+
+.prj-section {
+    padding: 70px 0;
+    position: relative
+}
+
+    .prj-section.tight {
+        padding: 44px 0 62px
+    }
+
+.prj-inter {
+    padding: 22px 0 6px
+}
+
+.prj-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 22px 0 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--muted)
+}
+
+    .prj-crumbs a {
+        color: var(--soft);
+        text-decoration: none
+    }
+
+        .prj-crumbs a:hover {
+            color: var(--prj-3)
+        }
+
+    .prj-crumbs i {
+        font-style: normal;
+        color: var(--line2)
+    }
+
+    .prj-crumbs b {
+        color: var(--soft);
+        font-weight: 700
+    }
+
+.prj-sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px
+}
+
+.prj-idx {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+    .prj-idx::after {
+        content: "";
+        width: 58px;
+        height: 1px;
+        background: linear-gradient(90deg,var(--acc,var(--prj-1)),transparent)
+    }
+
+.prj-sub {
+    color: var(--soft);
+    font-size: 14.5px;
+    max-width: 66ch;
+    line-height: 1.7
+}
+/* герой */
+.prj-hero-sec {
+    padding: 0 0 58px;
+    position: relative
+}
+
+.prj-hero {
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    grid-template-areas: "head ava" "body ava";
+    gap: 0 46px;
+    align-items: start
+}
+
+.prj-head {
+    grid-area: head
+}
+
+.prj-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 16px
+}
+
+.prj-ava-col {
+    grid-area: ava;
+    position: sticky;
+    top: calc(var(--header-h,76px) + 26px);
+    display: grid;
+    place-items: center;
+    padding: 12px 0
+}
+
+.prj-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.prj-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--prj-1);
+    box-shadow: 0 0 12px var(--prj-1);
+    animation: prj-pulse 2.4s ease-in-out infinite;
+    flex: none
+}
+
+@keyframes prj-pulse {
+    0%,100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: .45;
+        transform: scale(.82)
+    }
+}
+
+.prj-head h1 {
+    margin-top: 12px;
+    text-shadow: 0 0 44px color-mix(in srgb,var(--prj-1) 30%,transparent)
+}
+
+.prj-lede {
+    color: var(--soft);
+    font-size: clamp(14.5px,1.5vw,16.5px);
+    line-height: 1.78;
+    max-width: 60ch
+}
+
+.prj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px
+}
+
+.prj-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--glass)
+}
+
+    .prj-chip > span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--muted)
+    }
+
+    .prj-chip b {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--soft)
+    }
+/* аватар: скруглённый квадрат под углом, растворяется в страницу */
+.prj-ava-wrap {
+    position: relative;
+    width: min(100%,470px);
+    aspect-ratio: 1/1;
+    transform: rotate(calc(-3deg + var(--tl,0deg)));
+    transition: transform .6s var(--ease)
+}
+
+    .prj-ava-wrap::after {
+        content: "";
+        position: absolute;
+        left: 14%;
+        right: 14%;
+        top: 86%;
+        height: 52%;
+        pointer-events: none;
+        background: linear-gradient(180deg,color-mix(in srgb,var(--prj-1) 15%,transparent),transparent)
+    }
+
+.prj-ava-halo {
+    position: absolute;
+    inset: -14%;
+    border-radius: 36%;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--prj-1) 32%,transparent),color-mix(in srgb,var(--prj-2) 14%,transparent) 48%,transparent 74%)
+}
+
+.prj-ava {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30%;
+    -webkit-mask-image: radial-gradient(118% 118% at 50% 46%,#000 56%,rgba(0,0,0,.86) 74%,transparent 97%);
+    mask-image: radial-gradient(118% 118% at 50% 46%,#000 56%,rgba(0,0,0,.86) 74%,transparent 97%);
+    box-shadow: 0 24px 60px color-mix(in srgb,var(--prj-1) 22%,transparent)
+}
+
+.prj-ava-fb {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 30%;
+    background: linear-gradient(140deg,var(--prj-1),var(--prj-2));
+    font-family: var(--display);
+    font-size: clamp(60px,10vw,110px);
+    font-weight: 800;
+    color: rgba(255,255,255,.9)
+}
+
+    .prj-ava-fb[hidden] {
+        display: none
+    }
+/* орбиты вокруг истока */
+.prj-orbits {
+    position: absolute;
+    inset: -16%;
+    z-index: 0;
+    pointer-events: none
+}
+
+.prj-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 1px solid color-mix(in srgb,var(--prj-2) 30%,transparent);
+    border-radius: 50%;
+    transform: translate(-50%,-50%)
+}
+
+    .prj-ring::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -3px;
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        border-radius: 50%;
+        background: var(--prj-3);
+        box-shadow: 0 0 10px var(--prj-3)
+    }
+
+    .prj-ring.r1 {
+        width: 112%;
+        height: 112%;
+        animation: prj-spin 34s linear infinite
+    }
+
+    .prj-ring.r2 {
+        width: 138%;
+        height: 138%;
+        border-color: color-mix(in srgb,var(--prj-1) 24%,transparent);
+        animation: prj-spin 52s linear infinite reverse
+    }
+
+        .prj-ring.r2::after {
+            background: var(--prj-1);
+            box-shadow: 0 0 10px var(--prj-1)
+        }
+
+    .prj-ring.r3 {
+        width: 168%;
+        height: 168%;
+        border-color: color-mix(in srgb,var(--prj-3) 18%,transparent);
+        animation: prj-spin 74s linear infinite
+    }
+
+@keyframes prj-spin {
+    to {
+        transform: translate(-50%,-50%) rotate(360deg)
+    }
+}
+/* цитаты */
+.prj-quote {
+    position: relative;
+    margin: 0
+}
+
+.prj-q-mark {
+    position: absolute;
+    left: 14px;
+    top: -16px;
+    font-family: var(--display);
+    font-size: 50px;
+    line-height: 1;
+    color: color-mix(in srgb,var(--prj-1) 46%,transparent);
+    pointer-events: none;
+    user-select: none
+}
+
+.prj-quote blockquote {
+    margin: 0;
+    font-size: clamp(15px,1.6vw,18px);
+    line-height: 1.8;
+    color: var(--text);
+    font-weight: 500
+}
+
+.prj-quote figcaption {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.prj-quote-lead {
+    padding: 24px 26px 20px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--prj-1);
+    background: linear-gradient(120deg,color-mix(in srgb,var(--prj-1) 9%,transparent),var(--glass) 62%);
+    box-shadow: var(--sh1)
+}
+
+.prj-quote-slab {
+    padding: 30px 32px 26px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb,var(--surface) 60%,transparent);
+    text-align: center
+}
+
+    .prj-quote-slab .prj-q-mark {
+        left: 50%;
+        transform: translateX(-50%);
+        top: -14px
+    }
+
+    .prj-quote-slab blockquote {
+        max-width: 64ch;
+        margin: 0 auto;
+        color: var(--soft)
+    }
+/* плиты */
+.prj-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(340px,1fr));
+    gap: 18px
+}
+
+.prj-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 24px 20px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb,var(--surface) 62%,transparent);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform var(--dur2) var(--ease),border-color var(--dur2) ease,background-color var(--dur2) ease,box-shadow var(--dur2) ease
+}
+
+    .prj-tile::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg,var(--pc,var(--prj-1)),transparent 70%);
+        opacity: .6;
+        transition: opacity var(--dur2) ease
+    }
+
+    .prj-tile::after {
+        content: "";
+        position: absolute;
+        right: -56px;
+        bottom: -64px;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle,color-mix(in srgb,var(--pc,var(--prj-1)) 20%,transparent),transparent 70%);
+        opacity: .5
+    }
+
+    .prj-tile:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb,var(--pc,var(--prj-1)) 52%,transparent);
+        background: color-mix(in srgb,var(--surface) 84%,transparent);
+        box-shadow: var(--sh2);
+        color: inherit
+    }
+
+        .prj-tile:hover::before {
+            opacity: 1
+        }
+
+        .prj-tile:hover .prj-go {
+            opacity: 1;
+            transform: none
+        }
+
+        .prj-tile:hover .prj-ico img {
+            filter: none;
+            opacity: 1
+        }
+
+.prj-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1
+}
+
+.prj-n {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pc,var(--prj-1));
+    min-width: 26px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in srgb,var(--pc,var(--prj-1)) 40%,transparent);
+    background: color-mix(in srgb,var(--pc,var(--prj-1)) 12%,transparent);
+    flex: none
+}
+
+.prj-ico {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: rgba(0,0,0,.3)
+}
+
+    .prj-ico img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        opacity: .92;
+        transition: opacity var(--dur2) ease,filter var(--dur2) ease
+    }
+
+.prj-name {
+    font-family: var(--display);
+    font-size: clamp(16px,1.9vw,20px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text)
+}
+
+.prj-note-t {
+    position: relative;
+    z-index: 1;
+    color: var(--soft);
+    font-size: 13.8px;
+    line-height: 1.7
+}
+
+.prj-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 6px
+}
+
+.prj-orb {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    flex: none
+}
+
+    .prj-orb i {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        margin: -4px;
+        border-radius: 50%;
+        background: var(--pc,var(--prj-1));
+        box-shadow: 0 0 12px color-mix(in srgb,var(--pc,var(--prj-1)) 70%,transparent)
+    }
+
+    .prj-orb::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid color-mix(in srgb,var(--pc,var(--prj-1)) 34%,transparent);
+        border-radius: 50%
+    }
+
+    .prj-orb::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        animation: prj-orbit 7s linear infinite
+    }
+
+.prj-tile:nth-child(2) .prj-orb::after {
+    animation-duration: 9s;
+    animation-direction: reverse
+}
+
+.prj-tile:nth-child(3) .prj-orb::after {
+    animation-duration: 11s
+}
+
+.prj-tile:nth-child(4) .prj-orb::after {
+    animation-duration: 13s;
+    animation-direction: reverse
+}
+
+.prj-orb::after {
+    background: radial-gradient(circle at 50% 0%,var(--pc,var(--prj-1)) 0 3px,transparent 3.5px)
+}
+
+@keyframes prj-orbit {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.prj-go {
+    color: var(--pc,var(--prj-1));
+    opacity: .45;
+    transform: translateX(-4px);
+    transition: opacity var(--dur2) ease,transform var(--dur2) var(--ease)
+}
+
+.prj-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 38px 26px;
+    border-radius: var(--r-lg);
+    border: 1px dashed var(--line2);
+    background: var(--glass);
+    text-align: center;
+    color: var(--soft)
+}
+
+    .prj-empty b {
+        font-family: var(--display);
+        font-size: 17px;
+        color: var(--text)
+    }
+/* исток и финал */
+.prj-origin {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 74ch;
+    padding: 24px 26px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--prj-3);
+    background: color-mix(in srgb,var(--surface) 58%,transparent)
+}
+
+    .prj-origin p {
+        color: var(--soft);
+        font-size: 14.6px;
+        line-height: 1.78
+    }
+
+.prj-finale {
+    position: relative;
+    padding: 60px 0 92px
+}
+
+.prj-finale-in {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 66ch
+}
+
+    .prj-finale-in p {
+        color: var(--soft);
+        font-size: clamp(14.5px,1.6vw,16.5px);
+        line-height: 1.78
+    }
+
+.prj-sig {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+/* движение */
+html[data-page="projects"] .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--dur3) var(--ease),transform var(--dur3) var(--ease);
+    transition-delay: var(--d,0ms)
+}
+
+    html[data-page="projects"] .reveal.is-in {
+        opacity: 1;
+        transform: none
+    }
+
+@media (max-width:980px) {
+    .prj-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: "head" "ava" "body";
+        gap: 26px
+    }
+
+    .prj-ava-col {
+        position: static
+    }
+
+    .prj-ava-wrap {
+        width: min(100%,400px)
+    }
+}
+
+@media (max-width:760px) {
+    .prj-wrap {
+        padding: 0 17px
+    }
+
+    .prj-section {
+        padding: 50px 0
+    }
+
+    .prj-hero-sec {
+        padding-bottom: 42px
+    }
+
+    .prj-tiles {
+        grid-template-columns: 1fr
+    }
+
+    .prj-ava-wrap {
+        width: min(100%,330px)
+    }
+
+    .prj-quote-lead {
+        padding: 22px 20px 18px
+    }
+
+    .prj-quote-slab {
+        padding: 26px 20px 22px
+    }
+
+    .prj-origin {
+        padding: 20px 18px
+    }
+
+    .prj-finale {
+        padding: 46px 0 68px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html[data-page="projects"] {
+        scroll-behavior: auto
+    }
+
+        html[data-page="projects"] *, html[data-page="projects"] *::before, html[data-page="projects"] *::after {
+            animation-duration: .001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important
+        }
+
+        html[data-page="projects"] .reveal {
+            opacity: 1;
+            transform: none
+        }
+
+    .prj-ava-wrap {
+        transform: rotate(-3deg)
+    }
+
+    .prj-ring::after {
+        display: none
+    }
+}
+
+@media print {
+    .prj-sky, .prj-glow, .prj-grain, .prj-orbits, .mk-progress, .mk-totop, .mkh, #nb-footer, #mimik-footer {
+        display: none !important
+    }
+
+    html[data-page="projects"], html[data-page="projects"] body {
+        background: #fff !important;
+        color: #000 !important
+    }
+
+    .prj-tile, .prj-quote-lead, .prj-quote-slab, .prj-origin {
+        border-color: #bbb !important;
+        background: #fff !important;
+        box-shadow: none !important
+    }
+
+    .prj-ava {
+        width: 220px;
+        height: 220px
+    }
+}

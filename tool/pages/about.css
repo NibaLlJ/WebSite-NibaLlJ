@@ -1,0 +1,1040 @@
+/* tool/pages/about.css — «Об NibaLlJ»: тёмная тихая страница, свет идёт от печати.
+Токены объявлены с повышенной специфичностью, поэтому шапка и футер перекрашиваются сами. */
+html[data-page="about"]:not([data-theme="light"]) {
+    --bg: #070409;
+    --bg2: #0C0710;
+    --surface: #120B16;
+    --overlay: #1A1020;
+    --scrim: rgba(4,2,6,.8);
+    --seal: #FF2A1F;
+    --ember: #FF6A4D;
+    --violet: #8B6BD9;
+    --cold: #5B8FD6;
+    --rose: #C08FA6;
+    --amber: #E8A33D;
+    --jade: #5FD08A;
+    --uv: var(--rose);
+    --spirit: var(--cold);
+    --emf: var(--jade);
+    --danger: var(--seal);
+    --text: #F0E6EA;
+    --soft: #B9A6B4;
+    --muted: #7E6B7C;
+    --line: rgba(220,170,190,.13);
+    --line2: rgba(220,170,190,.28);
+    --glass: rgba(255,220,235,.045);
+    --glass2: rgba(255,220,235,.085);
+    --pill: linear-gradient(120deg,#C4160C,#8B6BD9);
+    --hue: 352;
+    --maxw: 1160px;
+    --maxw-wide: 1380px;
+    --body: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display: "Unbounded","Manrope",system-ui,sans-serif;
+    --mono: "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+    --r-sm: 9px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 22px;
+    --ease: cubic-bezier(.22,.9,.28,1);
+    --dur1: .18s;
+    --dur2: .32s;
+    --dur3: .6s;
+    --sh1: 0 6px 18px rgba(0,0,0,.5);
+    --sh2: 0 18px 44px rgba(0,0,0,.6);
+    --sb-track: rgba(220,170,190,.08);
+    --sb-thumb: linear-gradient(180deg,var(--seal),var(--violet));
+    --sb-thumb-h: linear-gradient(180deg,var(--ember),var(--seal));
+    --spill: .5;
+    --grain: .035;
+    --seal-op: 1;
+    color-scheme: dark;
+}
+
+html[data-page="about"][data-theme="light"] {
+    --bg: #F4F0F2;
+    --bg2: #FFFFFF;
+    --surface: #FFFFFF;
+    --overlay: #FFFFFF;
+    --scrim: rgba(30,14,22,.4);
+    --seal: #C4160C;
+    --ember: #D2451F;
+    --violet: #6A4FB8;
+    --cold: #2F6BA8;
+    --rose: #A8567A;
+    --amber: #A8742A;
+    --jade: #1F8A5F;
+    --uv: var(--rose);
+    --spirit: var(--cold);
+    --emf: var(--jade);
+    --danger: var(--seal);
+    --text: #1A1018;
+    --soft: #4A3742;
+    --muted: #6E5A66;
+    --line: rgba(90,40,60,.16);
+    --line2: rgba(90,40,60,.3);
+    --glass: rgba(90,40,60,.05);
+    --glass2: rgba(90,40,60,.09);
+    --pill: linear-gradient(120deg,#C4160C,#6A4FB8);
+    --hue: 352;
+    --maxw: 1160px;
+    --maxw-wide: 1380px;
+    --body: "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display: "Unbounded","Manrope",system-ui,sans-serif;
+    --mono: "JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
+    --r-sm: 9px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 22px;
+    --ease: cubic-bezier(.22,.9,.28,1);
+    --dur1: .18s;
+    --dur2: .32s;
+    --dur3: .6s;
+    --sh1: 0 6px 16px rgba(50,20,32,.09);
+    --sh2: 0 16px 36px rgba(50,20,32,.12);
+    --sb-track: rgba(90,40,60,.08);
+    --sb-thumb: linear-gradient(180deg,var(--seal),var(--violet));
+    --sb-thumb-h: linear-gradient(180deg,var(--ember),var(--seal));
+    --spill: .2;
+    --grain: .02;
+    --seal-op: .92;
+    color-scheme: light;
+}
+
+html[data-page="about"] {
+    background: var(--bg);
+    scroll-behavior: smooth
+}
+
+    html[data-page="about"] body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.65;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden
+    }
+
+    html[data-page="about"] main {
+        position: relative;
+        z-index: 1;
+        flex: 1 0 auto;
+        width: 100%
+    }
+
+    html[data-page="about"] #nb-footer, html[data-page="about"] #mimik-footer {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        margin-top: auto
+    }
+
+    html[data-page="about"] *, html[data-page="about"] *::before, html[data-page="about"] *::after {
+        box-sizing: border-box
+    }
+
+    html[data-page="about"] * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--seal) var(--sb-track)
+    }
+
+    html[data-page="about"] ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px
+    }
+
+    html[data-page="about"] ::-webkit-scrollbar-track {
+        background: var(--sb-track);
+        border-radius: 99px
+    }
+
+    html[data-page="about"] ::-webkit-scrollbar-thumb {
+        background: var(--sb-thumb);
+        border-radius: 99px;
+        border: 2px solid transparent;
+        background-clip: padding-box
+    }
+
+        html[data-page="about"] ::-webkit-scrollbar-thumb:hover {
+            background: var(--sb-thumb-h);
+            background-clip: padding-box
+        }
+
+    html[data-page="about"] ::selection {
+        background: color-mix(in srgb,var(--seal) 42%,transparent);
+        color: #fff
+    }
+
+    html[data-page="about"] [id] {
+        scroll-margin-top: calc(var(--header-h,76px) + 20px)
+    }
+
+    html[data-page="about"] :focus-visible {
+        outline: 2px solid var(--seal);
+        outline-offset: 3px;
+        border-radius: 8px
+    }
+
+    html[data-page="about"] h1, html[data-page="about"] h2, html[data-page="about"] h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        line-height: 1.14;
+        margin: 0;
+        letter-spacing: -.02em
+    }
+
+    html[data-page="about"] h1 {
+        font-size: clamp(32px,5.4vw,58px)
+    }
+
+    html[data-page="about"] h2 {
+        font-size: clamp(21px,2.9vw,32px)
+    }
+
+    html[data-page="about"] h3 {
+        font-size: clamp(16px,1.9vw,20px)
+    }
+
+    html[data-page="about"] p {
+        margin: 0
+    }
+
+    html[data-page="about"] b, html[data-page="about"] strong {
+        font-weight: 800;
+        color: var(--text)
+    }
+
+    html[data-page="about"] .mk-bg {
+        display: none
+    }
+/* фоновые слои */
+.ab-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none
+}
+
+.ab-spill {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--spill);
+    background: radial-gradient(ellipse 62% 52% at 74% 22%,color-mix(in srgb,var(--seal) 34%,transparent),transparent 66%),radial-gradient(ellipse 80% 60% at 20% 88%,color-mix(in srgb,var(--violet) 20%,transparent),transparent 70%),linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--bg) 88%,transparent) 100%)
+}
+
+.ab-light {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 460px at var(--lx,72%) var(--ly,26%),color-mix(in srgb,var(--ember) 9%,transparent),transparent 70%);
+    transition: background-position .2s linear
+}
+
+.ab-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+/* каркас */
+.ab-wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px
+}
+
+    .ab-wrap.wide {
+        max-width: var(--maxw-wide)
+    }
+
+.ab-section {
+    padding: 76px 0;
+    position: relative
+}
+
+    .ab-section.tight {
+        padding: 56px 0
+    }
+
+.ab-inter {
+    padding: 26px 0
+}
+
+.ab-sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px
+}
+
+.ab-idx {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+    .ab-idx::after {
+        content: "";
+        width: 62px;
+        height: 1px;
+        background: linear-gradient(90deg,var(--acc,var(--seal)),var(--violet),transparent)
+    }
+
+.ab-sub {
+    color: var(--soft);
+    font-size: 15px;
+    max-width: 66ch;
+    line-height: 1.7
+}
+
+.ab-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--acc,var(--seal))
+}
+
+    .ab-kicker svg {
+        width: 14px;
+        height: 14px;
+        flex: none
+    }
+/* герой */
+.ab-hero-sec {
+    padding: 44px 0 64px;
+    position: relative
+}
+
+.ab-hero {
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    grid-template-areas: "head seal" "body seal";
+    gap: 0 46px;
+    align-items: start
+}
+
+.ab-head {
+    grid-area: head
+}
+
+.ab-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 18px
+}
+
+.ab-seal-col {
+    grid-area: seal;
+    position: sticky;
+    top: calc(var(--header-h,76px) + 26px)
+}
+
+.ab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.ab-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--seal);
+    box-shadow: 0 0 12px var(--seal);
+    animation: ab-pulse 2.6s ease-in-out infinite;
+    flex: none
+}
+
+@keyframes ab-pulse {
+    0%,100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: .4;
+        transform: scale(.8)
+    }
+}
+
+.ab-head h1 {
+    margin-top: 12px;
+    text-shadow: 0 0 60px color-mix(in srgb,var(--seal) 26%,transparent)
+}
+
+.ab-lede {
+    color: var(--soft);
+    font-size: clamp(15px,1.5vw,17px);
+    line-height: 1.75;
+    max-width: 60ch
+}
+
+.ab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px
+}
+
+.ab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--glass)
+}
+
+    .ab-chip > span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--muted)
+    }
+
+    .ab-chip b {
+        font-size: 12.5px;
+        font-weight: 700
+    }
+/* печать */
+.ab-seal-par {
+    will-change: transform
+}
+
+.ab-seal-tilt {
+    transform: perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
+    transition: transform .5s var(--ease)
+}
+
+.ab-seal {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1/1;
+    margin: 0 auto;
+    opacity: var(--seal-op)
+}
+
+.ab-seal-glow {
+    position: absolute;
+    inset: -16%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,color-mix(in srgb,var(--seal) 30%,transparent),color-mix(in srgb,var(--ember) 12%,transparent) 42%,transparent 68%);
+    animation: ab-breathe 9s ease-in-out infinite
+}
+
+@keyframes ab-breathe {
+    0%,100% {
+        opacity: .55;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: .95;
+        transform: scale(1.04)
+    }
+}
+
+.ab-seal canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 26px color-mix(in srgb,var(--seal) 34%,transparent));
+    animation: ab-spin 210s linear infinite
+}
+
+@keyframes ab-spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.ab-seal img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%,#000 62%,rgba(0,0,0,.55) 80%,transparent 96%);
+    mask-image: radial-gradient(circle at 50% 50%,#000 62%,rgba(0,0,0,.55) 80%,transparent 96%);
+    filter: drop-shadow(0 0 26px color-mix(in srgb,var(--seal) 34%,transparent));
+    animation: ab-spin 210s linear infinite
+}
+
+html[data-page="about"][data-theme="light"] .ab-seal img {
+    mix-blend-mode: multiply
+}
+/* цитаты */
+.ab-quote {
+    position: relative;
+    margin: 0
+}
+
+.ab-q-mark {
+    position: absolute;
+    left: -6px;
+    top: -26px;
+    font-family: var(--display);
+    font-size: 64px;
+    line-height: 1;
+    color: color-mix(in srgb,var(--seal) 42%,transparent);
+    pointer-events: none;
+    user-select: none
+}
+
+.ab-quote blockquote {
+    margin: 0;
+    font-size: clamp(15.5px,1.7vw,19px);
+    line-height: 1.78;
+    color: var(--text);
+    font-weight: 500
+}
+
+.ab-quote figcaption {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+
+.ab-quote-lead {
+    padding: 22px 24px 20px 26px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--seal);
+    background: linear-gradient(120deg,color-mix(in srgb,var(--seal) 9%,transparent),var(--glass) 60%);
+    box-shadow: var(--sh1)
+}
+
+    .ab-quote-lead .ab-q-mark {
+        left: 14px;
+        top: -18px;
+        font-size: 52px
+    }
+
+.ab-quote-river {
+    position: relative;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb,var(--surface) 55%,transparent);
+    overflow: hidden
+}
+
+.ab-river-wrap {
+    position: relative;
+    height: 180px;
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)
+}
+
+    .ab-river-wrap canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block
+    }
+
+.ab-quote-in {
+    position: relative;
+    z-index: 2;
+    padding: 26px 30px 24px
+}
+
+.ab-quote-river .ab-quote-in {
+    padding-top: 6px
+}
+
+.ab-quote-river .ab-q-mark {
+    left: 20px;
+    top: -14px;
+    font-size: 50px
+}
+
+.ab-quote-mirror .ab-mirror {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line2);
+    background: linear-gradient(150deg,color-mix(in srgb,var(--surface) 82%,transparent),color-mix(in srgb,var(--bg2) 90%,transparent));
+    box-shadow: var(--sh2)
+}
+
+.ab-shard {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+    .ab-shard.s1 {
+        clip-path: polygon(0 0,50% 0,47% 34%,22% 52%,0 58%);
+        background: linear-gradient(140deg,color-mix(in srgb,var(--cold) 10%,transparent),transparent 70%)
+    }
+
+    .ab-shard.s2 {
+        clip-path: polygon(50% 0,100% 0,100% 38%,70% 44%,47% 34%);
+        background: linear-gradient(200deg,color-mix(in srgb,var(--rose) 10%,transparent),transparent 70%)
+    }
+
+    .ab-shard.s3 {
+        clip-path: polygon(0 58%,22% 52%,47% 34%,55% 68%,38% 100%,0 100%);
+        background: linear-gradient(60deg,color-mix(in srgb,var(--seal) 8%,transparent),transparent 72%)
+    }
+
+    .ab-shard.s4 {
+        clip-path: polygon(47% 34%,70% 44%,100% 38%,100% 96%,82% 78%,55% 68%);
+        background: linear-gradient(320deg,color-mix(in srgb,var(--violet) 12%,transparent),transparent 70%)
+    }
+
+.ab-mirror-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 240px at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--ember) 20%,transparent),transparent 70%);
+    transition: opacity .3s ease
+}
+
+.ab-cracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none
+}
+
+    .ab-cracks path {
+        fill: none;
+        stroke: color-mix(in srgb,var(--text) 22%,transparent);
+        stroke-width: .35;
+        vector-effect: non-scaling-stroke
+    }
+
+.ab-verse {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: clamp(14px,1.6vw,17.5px);
+    line-height: 1.7;
+    color: var(--text)
+}
+
+    .ab-verse span {
+        text-shadow: 0 0 24px color-mix(in srgb,var(--seal) 22%,transparent)
+    }
+
+.ab-quote-mirror .ab-q-mark {
+    left: 20px;
+    top: -12px;
+    font-size: 50px
+}
+/* карточки и панели */
+.ab-cards {
+    display: grid;
+    gap: 16px
+}
+
+    .ab-cards.c2 {
+        grid-template-columns: repeat(2,minmax(0,1fr))
+    }
+
+.ab-card {
+    position: relative;
+    padding: 22px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--glass);
+    overflow: hidden;
+    transition: transform var(--dur2) var(--ease),border-color var(--dur2) ease,background-color var(--dur2) ease
+}
+
+    .ab-card::before, .ab-card::after {
+        content: "";
+        position: absolute;
+        width: 13px;
+        height: 13px;
+        opacity: .5;
+        transition: opacity var(--dur2) ease;
+        pointer-events: none
+    }
+
+    .ab-card::before {
+        left: 7px;
+        top: 7px;
+        border-left: 2px solid var(--acc,var(--seal));
+        border-top: 2px solid var(--acc,var(--seal))
+    }
+
+    .ab-card::after {
+        right: 7px;
+        bottom: 7px;
+        border-right: 2px solid var(--acc,var(--seal));
+        border-bottom: 2px solid var(--acc,var(--seal))
+    }
+
+    .ab-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--line2);
+        background: var(--glass2)
+    }
+
+        .ab-card:hover::before, .ab-card:hover::after {
+            opacity: 1
+        }
+
+    .ab-card h3 {
+        margin-bottom: 9px
+    }
+
+    .ab-card p {
+        color: var(--soft);
+        font-size: 14.2px;
+        line-height: 1.7
+    }
+
+.ab-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px
+}
+
+.ab-panel {
+    padding: 24px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb,var(--surface) 62%,transparent)
+}
+
+    .ab-panel h3 {
+        margin-bottom: 10px
+    }
+
+    .ab-panel p {
+        color: var(--soft);
+        font-size: 14.4px;
+        line-height: 1.74
+    }
+
+        .ab-panel p + p {
+            margin-top: 11px
+        }
+
+.ab-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+    .ab-list li {
+        display: flex;
+        gap: 12px;
+        font-size: 14px;
+        color: var(--soft);
+        line-height: 1.66
+    }
+
+    .ab-list .n {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--violet);
+        flex: none;
+        min-width: 26px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        border: 1px solid color-mix(in srgb,var(--violet) 40%,transparent);
+        background: color-mix(in srgb,var(--violet) 12%,transparent)
+    }
+
+.ab-note {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc,var(--seal));
+    background: var(--glass);
+    color: var(--soft);
+    font-size: 13.6px;
+    line-height: 1.7;
+    max-width: 78ch
+}
+/* игры */
+.ab-games {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px
+}
+
+.ab-game {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: var(--glass);
+    transition: transform var(--dur2) var(--ease),border-color var(--dur2) ease,background-color var(--dur2) ease
+}
+
+    .ab-game::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg,var(--gc,var(--seal)),transparent);
+        opacity: .85
+    }
+
+    .ab-game:hover {
+        transform: translateY(-4px);
+        border-color: color-mix(in srgb,var(--gc,var(--seal)) 50%,transparent);
+        background: var(--glass2)
+    }
+
+    .ab-game b {
+        display: block;
+        font-family: var(--display);
+        font-size: 15.5px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 9px
+    }
+
+    .ab-game p {
+        color: var(--soft);
+        font-size: 13.6px;
+        line-height: 1.68
+    }
+
+.ab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 13px
+}
+
+    .ab-tags span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--gc,var(--seal));
+        padding: 4px 9px;
+        border-radius: 99px;
+        border: 1px solid color-mix(in srgb,var(--gc,var(--seal)) 38%,transparent);
+        background: color-mix(in srgb,var(--gc,var(--seal)) 10%,transparent)
+    }
+/* финал */
+.ab-finale {
+    position: relative;
+    padding: 80px 0 96px;
+    overflow: hidden
+}
+
+.ab-finale-echo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(760px,120vw);
+    aspect-ratio: 1/1;
+    transform: translate(-50%,-50%);
+    opacity: .06;
+    pointer-events: none
+}
+
+    .ab-finale-echo canvas {
+        width: 100%;
+        height: 100%;
+        display: block
+    }
+
+.ab-finale-in {
+    position: relative;
+    z-index: 1;
+    max-width: 70ch;
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+    .ab-finale-in p {
+        color: var(--soft);
+        font-size: clamp(14.5px,1.6vw,16.5px);
+        line-height: 1.78
+    }
+
+.ab-finale-sig {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted)
+}
+/* движение */
+html[data-page="about"] .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity var(--dur3) var(--ease),transform var(--dur3) var(--ease);
+    transition-delay: var(--d,0ms)
+}
+
+    html[data-page="about"] .reveal.is-in {
+        opacity: 1;
+        transform: none
+    }
+
+@media (max-width:1080px) {
+    .ab-games {
+        grid-template-columns: repeat(2,minmax(0,1fr))
+    }
+}
+
+@media (max-width:980px) {
+    .ab-hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: "head" "seal" "body";
+        gap: 26px
+    }
+
+    .ab-seal-col {
+        position: static
+    }
+
+    .ab-seal {
+        max-width: 420px
+    }
+
+    .ab-cols {
+        grid-template-columns: 1fr
+    }
+}
+
+@media (max-width:760px) {
+    .ab-wrap {
+        padding: 0 17px
+    }
+
+    .ab-section {
+        padding: 54px 0
+    }
+
+    .ab-hero-sec {
+        padding: 26px 0 44px
+    }
+
+    .ab-cards.c2, .ab-games {
+        grid-template-columns: 1fr
+    }
+
+    .ab-seal {
+        max-width: 330px
+    }
+
+    .ab-river-wrap {
+        height: 140px
+    }
+
+    .ab-quote-in {
+        padding: 22px 20px 20px
+    }
+
+    .ab-q-mark {
+        font-size: 44px;
+        top: -18px
+    }
+
+    .ab-finale {
+        padding: 58px 0 72px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html[data-page="about"] {
+        scroll-behavior: auto
+    }
+
+        html[data-page="about"] *, html[data-page="about"] *::before, html[data-page="about"] *::after {
+            animation-duration: .001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important
+        }
+
+        html[data-page="about"] .reveal {
+            opacity: 1;
+            transform: none
+        }
+
+    .ab-seal canvas, .ab-seal img {
+        animation: none
+    }
+
+    .ab-seal-tilt {
+        transform: none
+    }
+}
+
+@media print {
+    .ab-sky, .ab-spill, .ab-light, .ab-grain, .ab-river-wrap, .ab-finale-echo, .mk-progress, .mk-totop, .mkh, #nb-footer, #mimik-footer {
+        display: none !important
+    }
+
+    html[data-page="about"], html[data-page="about"] body {
+        background: #fff !important;
+        color: #000 !important
+    }
+
+    .ab-card, .ab-panel, .ab-game, .ab-quote-lead, .ab-quote-river, .ab-mirror {
+        border-color: #bbb !important;
+        background: #fff !important;
+        box-shadow: none !important
+    }
+
+    .ab-seal {
+        max-width: 260px
+    }
+}

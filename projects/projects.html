@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-page="projects">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Личные Проекты</title>
+    <meta name="description" content="Всё, что NibaLlJ собирал руками: от первого файла и первого аватара до бота, сайтов, модов и незакрытого гейм-дева.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23C4453A'/%3E%3Ccircle cx='12' cy='12' r='5.4' fill='none' stroke='%23F2E4D8' stroke-width='1.4'/%3E%3Ccircle cx='12' cy='6.6' r='1.6' fill='%23E8B45A'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link id="nb-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link id="nb-theme" rel="stylesheet" href="../tool/theme.css">
+    <link rel="stylesheet" href="../tool/pages/projects.css?v=1">
+    <script src="../cfg.js"></script>
+    <script src="../tool/boot.js"></script>
+</head>
+<body data-totop id="top">
+    <script src="../tool/header.js"></script>
+
+    <canvas class="prj-sky" id="prjSky" aria-hidden="true"></canvas>
+    <div class="prj-glow" aria-hidden="true"></div>
+    <div class="prj-grain" aria-hidden="true"></div>
+    <div class="mk-progress" data-mk-progress><i></i></div>
+
+    <main id="main">
+
+        <section class="prj-hero-sec">
+            <div class="prj-wrap wide">
+                <nav class="prj-crumbs" aria-label="Хлебные крошки"><a href="../index.html">~</a><i>/</i><b>личные проекты</b></nav>
+                <div class="prj-hero">
+
+                    <div class="prj-head reveal">
+                        <p class="prj-eyebrow"><i class="prj-dot"></i>личные проекты · точка отсчёта</p>
+                        <h1>Личные Проекты</h1>
+                    </div>
+
+                    <div class="prj-ava-col">
+                        <div class="prj-ava-wrap" id="prjAvaWrap">
+                            <span class="prj-ava-halo" aria-hidden="true"></span>
+                            <span class="prj-orbits" aria-hidden="true">
+                                <i class="prj-ring r1"></i><i class="prj-ring r2"></i><i class="prj-ring r3"></i>
+                            </span>
+                            <img class="prj-ava" id="prjAva" src="../image/avatar.png" alt="Аватар Мимика — точка отсчёта всех проектов" decoding="async">
+                            <span class="prj-ava-fb" id="prjAvaFb" aria-hidden="true" hidden>N</span>
+                        </div>
+                    </div>
+
+                    <div class="prj-body">
+                        <p class="prj-lede reveal" style="--d:60ms">Здесь лежит всё, что он собирал руками. Что-то живёт, что-то умерло, что-то держится на честном слове и одной переменной. Ничего из этого не было обязательным, и именно поэтому оно есть.</p>
+                        <div class="prj-chips reveal" style="--d:120ms">
+                            <span class="prj-chip"><span>исток</span><b>академия программирования</b></span>
+                            <span class="prj-chip"><span>судьба</span><b>возможно есть</b></span>
+                            <span class="prj-chip"><span>записей</span><b id="prjCount">0</b></span>
+                        </div>
+                        <figure class="prj-quote prj-quote-lead reveal" style="--d:180ms">
+                            <span class="prj-q-mark" aria-hidden="true">«</span>
+                            <blockquote>Вам навязывают дилемму. Говорят: или ты, или тебя. Или ты убиваешь, или убивают тебя. Или ты гнёшься, или ломаешься. И вы выбираете. Выбираете из того, что вам дали. Из того, что вам показали. И никогда — никогда — не задаёте вопрос: а кто построил эту клетку? Кто нарисовал эти две стены и сказал, что за ними ничего нет?</blockquote>
+                            <figcaption>— Гюнтер О'дим</figcaption>
+                        </figure>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="prj-section" style="--acc:var(--prj-1)">
+            <div class="prj-wrap">
+                <div class="prj-sec-head reveal">
+                    <span class="prj-idx">01 / реестр</span>
+                    <h2>Что здесь лежит</h2>
+                    <p class="prj-sub">Плиты ведут внутрь. Внутри уже подробности, если они дописаны.</p>
+                </div>
+                <div class="prj-tiles" id="prjTiles"></div>
+            </div>
+        </section>
+
+        <section class="prj-inter" style="--acc:var(--prj-2)">
+            <div class="prj-wrap">
+                <figure class="prj-quote prj-quote-slab reveal">
+                    <span class="prj-q-mark" aria-hidden="true">«</span>
+                    <blockquote>Третий шанс — это не удача. Не подарок. Не милость. Это способность. Способность увидеть то, чего другие не видят. Способность выйти за рамки навязанной дилеммы. Способность переписать правила игры в тот самый момент, когда кажется, что тупик неизбежен.</blockquote>
+                    <figcaption>— Гюнтер О'дим</figcaption>
+                </figure>
+            </div>
+        </section>
+        <br>
+        <br>
+
+    </main>
+    <div id="nb-footer"></div>
+    <script src="../tool/pages/projects.js?v=1" defer></script>
+    <script src="../tool/footer.js" defer></script>
+</body>
+</html>
